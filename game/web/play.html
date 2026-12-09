@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vertical Shmup · Play</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cabinet">
+    <header class="marquee">
+      <h1>VERTICAL SHMUP</h1>
+    </header>
+
+    <div class="cabinet-body">
+      <div class="bezel">
+        <canvas id="game" width="760" height="720" tabindex="0" aria-label="Game screen"></canvas>
+      </div>
+
+      <aside class="console">
+        <div class="btn-row">
+          <button id="btn-play" class="arcade green">Play</button>
+        </div>
+        <div class="chip-row">
+          <button id="btn-mute" class="chip">Sound on</button>
+        </div>
+        <a href="index.html" class="text-link">&larr; Watch the 4 AIs play</a>
+
+        <div class="howto">
+          <div><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Move</div>
+          <div><kbd>X</kbd> Bomb</div>
+          <div><kbd>P</kbd> Pause&emsp;<kbd>M</kbd> Sound on/off</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Art &amp; sound: <a href="https://kenney.nl">Kenney</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>) / Font: &ldquo;KenVector Future&rdquo; by <a href="https://kenney.nl">Kenney</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) / Music: <a href="https://opengameart.org/content/space-boss-battle-theme">&ldquo;Orbital Colossus&rdquo;</a> by <a href="http://www.matthewpablo.com">Matthew Pablo</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
+    </footer>
+  </div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Asset credits
+=============
+
+The assets in this folder were made by other people and keep their original licenses:
+
+Images (images/) and sound effects (sounds/sfx/)
+  "Space Shooter Redux", "Digital Audio", "Music Jingles" by Kenney (www.kenney.nl)
+  https://kenney.nl/assets/space-shooter-redux
+  https://kenney.nl/assets/digital-audio
+  https://kenney.nl/assets/music-jingles
+  License: CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
+
+Font (fonts/kenvector_future.ttf)
+  "KenVector Future" by Kenney (made with FontStruct)
+  https://fontstruct.com/fontstructions/show/904375
+  License: CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+
+Background music (sounds/music/orbital_colossus.mp3)
+  "Orbital Colossus" by Matthew Pablo (http://www.matthewpablo.com)
+  https://opengameart.org/content/space-boss-battle-theme
+  License: CC BY 3.0  https://creativecommons.org/licenses/by/3.0/

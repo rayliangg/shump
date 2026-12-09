@@ -1,0 +1,166 @@
+@font-face {
+  font-family: "KenVector";
+  src: url("../assets/fonts/kenvector_future.ttf") format("truetype");
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000 url("../assets/images/backgrounds/dark_purple.png") repeat;
+  color: #ddd;
+  font: 14px/1.5 "KenVector", sans-serif;
+}
+
+.cabinet {
+  width: 1110px;
+  max-width: 100%;
+  margin: 20px auto;
+  background: #1b1b1b;
+  border: 4px solid #000;
+  box-shadow: 0 0 0 4px #444;
+}
+
+.marquee {
+  background: #000;
+  border-bottom: 4px solid #444;
+  text-align: center;
+  padding: 14px 10px 10px;
+}
+.marquee h1 {
+  margin: 0;
+  font: 34px "KenVector", sans-serif;
+  color: #ffd23c;
+  text-shadow: 3px 3px 0 #c0392b;
+  letter-spacing: 2px;
+}
+
+.cabinet-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  justify-content: center;
+}
+
+.bezel {
+  background: #000;
+  border: 8px solid #333;
+  border-top-color: #222;
+  border-left-color: #222;
+  line-height: 0;
+}
+.bezel canvas {
+  display: block;
+  width: 760px;
+  max-width: calc(100vw - 80px);
+  height: auto;
+  outline: none;
+}
+
+.console { width: 270px; max-width: 100%; }
+
+.btn-row { display: flex; gap: 6px; margin-bottom: 8px; }
+
+button { font: inherit; cursor: pointer; }
+
+/* 按鈕圖是 Kenney 的 Space Shooter Redux */
+.arcade {
+  flex: 1;
+  height: 39px;
+  border: 0;
+  color: #222;
+  font-size: 13px;
+  background: transparent center / 100% 100% no-repeat;
+}
+.arcade.green  { background-image: url("../assets/images/ui/button_green.png"); }
+.arcade:active { transform: translateY(2px); }
+
+.chip {
+  background: #2a2a2a;
+  color: #bbb;
+  border: 2px solid #555;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.chip.on { background: #ffd23c; color: #000; border-color: #ffd23c; }
+
+.howto { color: #999; font-size: 12px; }
+.howto div { margin-bottom: 4px; }
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 4px;
+  margin-right: 2px;
+  background: #eee;
+  color: #000;
+  border-bottom: 3px solid #999;
+  font: 11px/18px "KenVector", sans-serif;
+  text-align: center;
+}
+
+footer {
+  border-top: 4px solid #444;
+  background: #000;
+  color: #777;
+  font-size: 11px;
+  text-align: center;
+  padding: 6px;
+}
+footer a { color: #aaa; }
+
+.cabinet.wide { width: 1240px; }
+.compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 0;
+  color: #bbb;
+  font-size: 13px;
+}
+.compare-bar b { color: #ffd23c; font-weight: normal; }
+.compare-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.marquee { position: relative; }
+a.play-link {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 16px;
+}
+a.play-link:active { transform: translateY(calc(-50% + 2px)); }
+@media (max-width: 700px) {
+  a.play-link { position: static; transform: none; margin: 10px auto 0; }
+  a.play-link:active { transform: translateY(2px); }
+}
+.agent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+.agent { background: #000; border: 4px solid #333; }
+.agent canvas { display: block; width: 100%; height: auto; }
+.agent-head, .agent-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #ccc;
+}
+.agent-head b { color: #ffd23c; font-weight: normal; }
+.agent-foot { color: #888; min-height: 16px; }
+@media (max-width: 900px) { .agent-grid { grid-template-columns: 1fr; } }
+
+.chip-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.text-link { display: block; margin: 4px 0 12px; color: #8fd3ff; font-size: 12px; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }

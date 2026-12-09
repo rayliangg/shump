@@ -1,0 +1,205 @@
+// python -m training build-sim 產生的，不要手改
+// 小數用 hex float，跟 Python 每個 bit 都一樣
+#ifndef RULES_GEN_H
+#define RULES_GEN_H
+
+#include <stdint.h>
+
+// 下面內容的 sha256，載入 library 時會比對
+const char* const RULES_HASH = "f2e09110beb905c1ae2a08b46a62bc6baf36fffa6d695b19960e37fa4dc81e99";
+
+// ---- game/sim/rules.py ----
+const int64_t R_WIDTH = 480;
+const int64_t R_HEIGHT = 720;
+const double R_PLAYER_SPEED = 0x1.2000000000000p+2;    // 4.5
+const double R_PLAYER_RADIUS = 0x1.4000000000000p+2;    // 5.0
+const double R_PLAYER_GRAZE_RADIUS = 0x1.4000000000000p+4;    // 20.0
+const double R_PLAYER_HALF_W = 0x1.9000000000000p+4;    // 25.0
+const double R_PLAYER_HALF_H = 0x1.3000000000000p+4;    // 19.0
+const double R_PLAYER_START_Y = 0x1.4000000000000p+9;    // 640.0
+const int64_t R_PLAYER_MAX_HP = 5;
+const int64_t R_PLAYER_START_BOMBS = 2;
+const int64_t R_PLAYER_MAX_BOMBS = 3;
+const int64_t R_PLAYER_MAX_POWER = 4;
+const int64_t R_POWER_DECAY_FRAMES = 900;
+const int64_t R_INVULN_FRAMES = 90;
+const int64_t R_SHIELD_INVULN_FRAMES = 60;
+const int64_t R_BOMB_INVULN_FRAMES = 60;
+const int64_t R_BOMB_DAMAGE = 12;
+const bool R_AUTO_BOMB = true;
+const int64_t R_CONTACT_DAMAGE_TO_ENEMY = 5;
+const double R_DIAGONAL = 0x1.6a09e667f3bcdp-1;    // 0.7071067811865476
+const int64_t R_FIRE_INTERVAL = 6;
+const double R_SHOT_SPEED = 0x1.a000000000000p+3;    // 13.0
+const double R_SHOT_RADIUS = 0x1.8000000000000p+2;    // 6.0
+const int64_t R_SHOT_DAMAGE = 1;
+const int64_t R_ITEM_POWER = 0;
+const int64_t R_ITEM_HEAL = 1;
+const int64_t R_ITEM_SHIELD = 2;
+const int64_t R_ITEM_BOMB = 3;
+const int64_t R_ITEM_WEIGHTS[] = {30, 14, 10, 8, 38};
+const int R_ITEM_WEIGHTS_LEN = 5;
+const int64_t R_ITEM_SCORE_VALUE = 500;
+const double R_ITEM_PICKUP_RADIUS = 0x1.a000000000000p+4;    // 26.0
+const double R_ITEM_FALL_SPEED = 0x1.999999999999ap+0;    // 1.6
+const double R_ITEM_POP_SPEED = -0x1.199999999999ap+1;    // -2.2
+const double R_ITEM_MAGNET_RADIUS = 0x1.1800000000000p+6;    // 70.0
+const double R_ITEM_MAGNET_SPEED = 0x1.0000000000000p+3;    // 8.0
+const double R_COLLECT_LINE_Y = 0x1.6800000000000p+7;    // 180.0
+const int64_t R_GRAZE_SCORE = 5;
+const int64_t R_BULLET_CANCEL_SCORE = 10;
+const double R_BULLET_MARGIN = 0x1.8000000000000p+4;    // 24.0
+const int64_t R_BOSS_ITEM_DROPS = 8;
+// R_PHASE_THRESHOLDS = 0.66, 0.33
+const double R_PHASE_THRESHOLDS[] = {0x1.51eb851eb851fp-1, 0x1.51eb851eb851fp-2};
+const int R_PHASE_THRESHOLDS_LEN = 2;
+const int64_t R_BOSS_PHASE_TIME = 1800;
+const int64_t R_PHASE_BONUS = 1000;
+const double R_TWIN_OFFSET = 0x1.b800000000000p+6;    // 110.0
+const double R_RAGE_SPEEDUP = 0x1.4000000000000p+0;    // 1.25
+const double R_FANG_BULLET_SCALE = 0x1.b333333333333p-1;    // 0.85
+const int64_t R_FANG_RUSH_SHOT_INTERVAL = 14;
+const double R_FANG_RUSH_MARGIN = 0x1.9000000000000p+5;    // 50.0
+const int64_t R_FINAL_STAGE = 5;
+const int64_t R_CLEAR_BONUS = 20000;
+const int64_t R_CLEAR_BONUS_PER_HP = 5000;
+const double R_ENEMY_CONTACT_SCALE = 0x1.999999999999ap-1;    // 0.8
+const int64_t R_WAVE_INTERVAL_START = 150;
+const int64_t R_WAVE_INTERVAL_MIN = 25;
+const int64_t R_BOSS_TIME = 3600;
+const int64_t R_BOSS_WARNING_FRAMES = 150;
+const double R_DIFFICULTY_SCALE = 0x1.b333333333333p-1;    // 0.85
+const double R_DIFFICULTY_IN_STAGE = 0x1.6666666666666p-2;    // 0.35
+// R_STAGE_ENEMY_COUNT = 1.0, 1.125, 1.25, 1.375, 1.5
+const double R_STAGE_ENEMY_COUNT[] = {0x1.0000000000000p+0, 0x1.2000000000000p+0, 0x1.4000000000000p+0, 0x1.6000000000000p+0, 0x1.8000000000000p+0};
+const int R_STAGE_ENEMY_COUNT_LEN = 5;
+// R_STAGE_ENEMY_HP = 1.0, 1.125, 1.25, 1.375, 1.5
+const double R_STAGE_ENEMY_HP[] = {0x1.0000000000000p+0, 0x1.2000000000000p+0, 0x1.4000000000000p+0, 0x1.6000000000000p+0, 0x1.8000000000000p+0};
+const int R_STAGE_ENEMY_HP_LEN = 5;
+// R_STAGE_BULLET_DENSITY = 1.0, 1.125, 1.25, 1.375, 1.5
+const double R_STAGE_BULLET_DENSITY[] = {0x1.0000000000000p+0, 0x1.2000000000000p+0, 0x1.4000000000000p+0, 0x1.6000000000000p+0, 0x1.8000000000000p+0};
+const int R_STAGE_BULLET_DENSITY_LEN = 5;
+// R_BOSS_FIRE_RATE = 1.0, 1.125, 1.25, 1.375, 1.5
+const double R_BOSS_FIRE_RATE[] = {0x1.0000000000000p+0, 0x1.2000000000000p+0, 0x1.4000000000000p+0, 0x1.6000000000000p+0, 0x1.8000000000000p+0};
+const int R_BOSS_FIRE_RATE_LEN = 5;
+const int64_t R_GUNSHIP_AFTER = 900;
+
+// ---- 子彈種類（R.BULLET_RADIUS 的順序）----
+const int BULLET_ORB = 0;
+const int BULLET_BIG = 1;
+const int BULLET_LASER = 2;
+// R_BULLET_RADIUS = 5.0, 9.0, 4.0
+const double R_BULLET_RADIUS[] = {0x1.4000000000000p+2, 0x1.2000000000000p+3, 0x1.0000000000000p+2};
+const int R_BULLET_RADIUS_LEN = 3;
+
+// ---- 敵人種類（R.ENEMIES 的順序）----
+const int KIND_SCOUT = 0;
+const int KIND_WEAVER = 1;
+const int KIND_DIVER = 2;
+const int KIND_GUNSHIP = 3;
+const int KIND_METEOR_BIG = 4;
+const int KIND_METEOR_MEDIUM = 5;
+const int KIND_METEOR_SMALL = 6;
+const int KIND_BOSS_WARDEN = 7;
+const int KIND_BOSS_FANG = 8;
+const int KIND_BOSS_DREADNOUGHT = 9;
+const int64_t ENEMY_HP[] = {3, 4, 2, 19, 5, 3, 1, 300, 150, 350};
+const int ENEMY_HP_LEN = 10;
+// ENEMY_RADIUS = 18.0, 20.0, 18.0, 26.0, 30.0, 15.0, 9.0, 50.0, 44.0, 50.0
+const double ENEMY_RADIUS[] = {0x1.2000000000000p+4, 0x1.4000000000000p+4, 0x1.2000000000000p+4, 0x1.a000000000000p+4, 0x1.e000000000000p+4, 0x1.e000000000000p+3, 0x1.2000000000000p+3, 0x1.9000000000000p+5, 0x1.6000000000000p+5, 0x1.9000000000000p+5};
+const int ENEMY_RADIUS_LEN = 10;
+const int64_t ENEMY_SCORE[] = {100, 150, 120, 500, 50, 30, 10, 10000, 9000, 15000};
+const int ENEMY_SCORE_LEN = 10;
+// ENEMY_DROP = 0.12, 0.18, 0.1, 1.0, 0.08, 0.05, 0.0, 1.0, 1.0, 1.0
+const double ENEMY_DROP[] = {0x1.eb851eb851eb8p-4, 0x1.70a3d70a3d70ap-3, 0x1.999999999999ap-4, 0x1.0000000000000p+0, 0x1.47ae147ae147bp-4, 0x1.999999999999ap-5, 0x0.0p+0, 0x1.0000000000000p+0, 0x1.0000000000000p+0, 0x1.0000000000000p+0};
+const int ENEMY_DROP_LEN = 10;
+const bool ENEMY_IS_BOSS[] = {false, false, false, false, false, false, false, true, true, true};
+// ENEMY_ENTRY_Y = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 130.0, 120.0, 130.0
+const double ENEMY_ENTRY_Y[] = {0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x0.0p+0, 0x1.0400000000000p+7, 0x1.e000000000000p+6, 0x1.0400000000000p+7};
+const int ENEMY_ENTRY_Y_LEN = 10;
+const int64_t ENEMY_BOSS_COUNT[] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 1};
+const int ENEMY_BOSS_COUNT_LEN = 10;
+const int ENEMY_SPLIT[] = {-1, -1, -1, -1, 5, 6, -1, -1, -1, -1};
+const int R_BOSS_ORDER[] = {7, 9, 8, 9, 9};
+const int64_t R_BOSS_HP[] = {200, 250, 150, 350, 400};
+const int R_BOSS_HP_LEN = 5;
+const int64_t R_BOSS_LATE_ADD_PERCENT = 10;
+const int R_BOSS_ADDS_KINDS[] = {0, 1, 2, 0, 1, 2, 4, 5, 6, -1};
+const int R_BOSS_ADDS_START[] = {0, 0, 0, 0, 3, 9};
+const int R_BOSS_LATE_ADDS_KINDS[] = {3, -1};
+const int R_BOSS_LATE_ADDS_START[] = {0, 0, 0, 0, 0, 1};
+
+// ---- wave 種類（R.WAVES 的順序）----
+const int WAVE_SCOUT_LINE = 0;
+const int WAVE_SCOUT_VEE = 1;
+const int WAVE_WEAVERS = 2;
+const int WAVE_DIVERS = 3;
+const int WAVE_METEORS = 4;
+const int WAVE_GUNSHIP = 5;
+const int64_t R_WAVE_WEIGHTS[] = {3, 2, 3, 2, 2, 1};
+const int R_WAVE_WEIGHTS_LEN = 6;
+
+// ---- training/observation.py ----
+const int64_t FEAT_N_ACTIONS = 10;
+const int64_t FEAT_ACTION_DX[] = {0, -1, 1, 0, 0, -1, 1, -1, 1, 0};
+const int FEAT_ACTION_DX_LEN = 10;
+const int64_t FEAT_ACTION_DY[] = {0, 0, 0, -1, 1, -1, -1, 1, 1, 0};
+const int FEAT_ACTION_DY_LEN = 10;
+const int64_t FEAT_ACTION_BOMB[] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+const int FEAT_ACTION_BOMB_LEN = 10;
+const int64_t FEAT_N_BULLETS = 48;
+const int64_t FEAT_N_ENEMIES = 8;
+const int64_t FEAT_N_ITEMS = 2;
+const int64_t FEAT_N_BOSSES = 2;
+const int64_t FEAT_GRID = 9;
+const double FEAT_CELL = 0x1.c000000000000p+4;    // 28.0
+const int64_t FEAT_LOOKAHEAD_FRAMES[] = {0, 6, 12, 18};
+const int FEAT_LOOKAHEAD_FRAMES_LEN = 4;
+// FEAT_LOOKAHEAD_WEIGHT = 1.0, 0.75, 0.5, 0.25
+const double FEAT_LOOKAHEAD_WEIGHT[] = {0x1.0000000000000p+0, 0x1.8000000000000p-1, 0x1.0000000000000p-1, 0x1.0000000000000p-2};
+const int FEAT_LOOKAHEAD_WEIGHT_LEN = 4;
+const double FEAT_POS_X = 0x1.e000000000000p+7;    // 240.0
+const double FEAT_POS_Y = 0x1.6800000000000p+8;    // 360.0
+const double FEAT_VEL = 0x1.8000000000000p+2;    // 6.0
+const int64_t FEAT_OFF_BULLETS = 7;
+const int64_t FEAT_OFF_ENEMIES = 247;
+const int64_t FEAT_OFF_GRID = 311;
+const int64_t FEAT_OFF_ITEMS = 392;
+const int64_t FEAT_OFF_BOSS = 400;
+const int64_t FEAT_OFF_POWER_TIMER = 410;
+const int64_t FEAT_OBS_DIM = 411;
+
+// ---- training/environment.py ----
+const int64_t ENV_FRAME_SKIP = 2;
+const double ENV_REWARD_ALIVE = 0x1.47ae147ae147bp-7;    // 0.01
+const double ENV_REWARD_HP_LOST = -0x1.0000000000000p+0;    // -1.0
+const double ENV_REWARD_BOMB_SPENT = -0x1.0000000000000p-1;    // -0.5
+const double ENV_REWARD_SHIELD_LOST = -0x1.3333333333333p-2;    // -0.3
+const double ENV_REWARD_PICKUP = 0x1.999999999999ap-5;    // 0.05
+const double ENV_REWARD_PER_SCORE = 0x1.a36e2eb1c432dp-13;    // 0.0002
+const double ENV_REWARD_BOSS_HIT = 0x1.89374bc6a7efap-9;    // 0.003
+const double ENV_REWARD_BOSS_KILL = 0x1.0000000000000p+0;    // 1.0
+const double ENV_REWARD_DEATH = -0x1.0000000000000p+0;    // -1.0
+const double ENV_REWARD_CLEAR = 0x1.4000000000000p+2;    // 5.0
+
+// ---- game/sim/py/enemies.py ----
+const double ENEMIES_HALF_PI = 0x1.921fb54442d18p+0;    // 1.5707963267948966
+const double ENEMIES_TAU = 0x1.921fb54442d18p+2;    // 6.283185307179586
+const double MATH_PI = 0x1.921fb54442d18p+1;    // 3.141592653589793
+
+// ---- game/sim/py/exactmath.py ----
+const double EXACT_PI = 0x1.921fb54442d18p+1;    // 3.141592653589793
+const double EXACT_HALF_PI = 0x1.921fb54442d18p+0;    // 1.5707963267948966
+const double EXACT_QUARTER_PI = 0x1.921fb54442d18p-1;    // 0.7853981633974483
+const double EXACT_TAN_PI_8 = 0x1.a827999fcef32p-2;    // 0.41421356237309503
+// EXACT_SIN = -7.647163731819816e-13, 1.6059043836821613e-10, -2.505210838544172e-08, 2.7557319223985893e-06, -0.0001984126984126984, 0.008333333333333333, -0.16666666666666666, 1.0
+const double EXACT_SIN[] = {-0x1.ae7f3e733b81fp-41, 0x1.6124613a86d09p-33, -0x1.ae64567f544e4p-26, 0x1.71de3a556c734p-19, -0x1.a01a01a01a01ap-13, 0x1.1111111111111p-7, -0x1.5555555555555p-3, 0x1.0000000000000p+0};
+const int EXACT_SIN_LEN = 8;
+// EXACT_COS = 4.779477332387385e-14, -1.1470745597729725e-11, 2.08767569878681e-09, -2.755731922398589e-07, 2.48015873015873e-05, -0.001388888888888889, 0.041666666666666664, -0.5, 1.0
+const double EXACT_COS[] = {0x1.ae7f3e733b81fp-45, -0x1.93974a8c07c9dp-37, 0x1.1eed8eff8d898p-29, -0x1.27e4fb7789f5cp-22, 0x1.a01a01a01a01ap-16, -0x1.6c16c16c16c17p-10, 0x1.5555555555555p-5, -0x1.0000000000000p-1, 0x1.0000000000000p+0};
+const int EXACT_COS_LEN = 9;
+// EXACT_ATAN = 0.024390243902439025, -0.02564102564102564, 0.02702702702702703, -0.02857142857142857, 0.030303030303030304, -0.03225806451612903, 0.034482758620689655, -0.037037037037037035, 0.04, -0.043478260869565216, 0.047619047619047616, -0.05263157894736842, 0.058823529411764705, -0.06666666666666667, 0.07692307692307693, -0.09090909090909091, 0.1111111111111111, -0.14285714285714285, 0.2, -0.3333333333333333, 1.0
+const double EXACT_ATAN[] = {0x1.8f9c18f9c18fap-6, -0x1.a41a41a41a41ap-6, 0x1.bacf914c1bad0p-6, -0x1.d41d41d41d41dp-6, 0x1.f07c1f07c1f08p-6, -0x1.0842108421084p-5, 0x1.1a7b9611a7b96p-5, -0x1.2f684bda12f68p-5, 0x1.47ae147ae147bp-5, -0x1.642c8590b2164p-5, 0x1.8618618618618p-5, -0x1.af286bca1af28p-5, 0x1.e1e1e1e1e1e1ep-5, -0x1.1111111111111p-4, 0x1.3b13b13b13b14p-4, -0x1.745d1745d1746p-4, 0x1.c71c71c71c71cp-4, -0x1.2492492492492p-3, 0x1.999999999999ap-3, -0x1.5555555555555p-2, 0x1.0000000000000p+0};
+const int EXACT_ATAN_LEN = 21;
+
+#endif
