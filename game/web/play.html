@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vertical Shmup · Play</title>
+  <meta name="description" content="Play a five-stage vertical shooter in the browser.">
+  <meta name="theme-color" content="#2b2e38">
+  <link rel="icon" href="../assets/images/player/ship.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="wordmark"><img src="../assets/images/player/ship.png" alt="" width="33" height="25">Vertical Shmup</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Watch the AI</a>
+      <a href="play.html" aria-current="page">Play</a>
+    </nav>
+  </header>
+
+  <main class="play">
+    <h1 class="sr-only">Play Vertical Shmup</h1>
+    <div class="screen">
+      <canvas id="game" width="480" height="720" tabindex="0" role="application" aria-label="Game screen" aria-describedby="keys"></canvas>
+      <div id="overlay" class="overlay">
+        <div>
+          <h2 id="overlay-title">Ready?</h2>
+          <p id="overlay-detail">Five stages, a boss at the end of each. Your ship fires by itself.</p>
+        </div>
+        <button id="btn-main" class="btn primary">Start game</button>
+        <button id="btn-restart" class="btn" hidden>Restart</button>
+        <p class="enter-hint">or press <kbd>Enter</kbd></p>
+      </div>
+    </div>
+
+    <section id="hud" class="hud" aria-label="Game status"></section>
+
+    <div class="actions">
+      <button id="btn-pause" class="btn" disabled>Pause</button>
+      <button id="btn-mute" class="btn">Mute</button>
+    </div>
+
+    <dl class="keys" id="keys">
+      <div>
+        <dt class="move">
+          <span class="cluster"><kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd></span>
+          or
+          <span class="cluster"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+        </dt>
+        <dd>Move</dd>
+      </div>
+      <div><dt><kbd>X</kbd></dt><dd>Drop a bomb</dd></div>
+      <div><dt><kbd>P</kbd></dt><dd>Pause</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Mute or unmute</dd></div>
+    </dl>
+
+    <div id="pad" class="pad" role="img" aria-label="Touch pad, drag to move"><i id="pad-knob"></i></div>
+    <button id="btn-bomb" class="btn bomb">Bomb</button>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
+  </main>
+
+  <footer class="credits">
+    Art &amp; sound: <a href="https://kenney.nl">Kenney</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)<br>
+    Font: <a href="https://github.com/googlefonts/nunito">Nunito</a> (<a href="https://scripts.sil.org/OFL">OFL 1.1</a>)<br>
+    Music: <a href="https://opengameart.org/content/space-boss-battle-theme">&ldquo;Orbital Colossus&rdquo;</a> by <a href="http://www.matthewpablo.com">Matthew Pablo</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
+  </footer>
+
+  <script src="js/rules.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

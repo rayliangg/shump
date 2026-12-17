@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+
+game/sim/cpp/_sim.so
+game/sim/cpp/_sim_build_tmp*
+
+# 訓練輸出只留 ppo_ep*.zip
+training/models/*
+!training/models/ppo/
+training/models/ppo/*
+!training/models/ppo/checkpoints/
+training/models/ppo/checkpoints/*
+!training/models/ppo/checkpoints/ppo_ep*.zip
+
+remote_pull/
+
+game/.highscore
+
+.idea/
+.vscode/
+
+.claude/
+.env
+.env.*

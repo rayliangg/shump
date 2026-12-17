@@ -1,0 +1,30 @@
+# Write plain decimals: PyYAML reads 3e-4 as text
+# No normalize / frame_stack: the web version feeds the raw observation
+Shmup-v0:
+  n_envs: 16
+  n_timesteps: 300000000
+  policy: 'MlpPolicy'
+  n_steps: 2048
+  batch_size: 1024
+  n_epochs: 10
+  gamma: 0.98
+  gae_lambda: 0.9
+  learning_rate: 0.00007686436252980196
+  clip_range: 0.3
+  ent_coef: 0.0000004508459326435361
+  vf_coef: 0.5373600688417872
+  max_grad_norm: 0.7
+  target_kl: 0.02
+  policy_kwargs: "dict(net_arch=[dict(pi=[256, 256], vf=[256, 256])], activation_fn=nn.ReLU, ortho_init=False)"
+  callback:
+    - training.callback.ShmupCallback:
+        run_dir: training/models/ppo
+        max_episodes: 5000
+        save_episodes: "100,500,2000,5000"
+        milestone_eval: 10
+        latest_every: 10
+        lr_end_ratio: 0.1
+        clip_end_ratio: 0.5
+        ent_end_ratio: 0.2
+        anneal_start: 5000000
+        anneal_end: 30000000

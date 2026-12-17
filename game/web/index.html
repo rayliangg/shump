@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vertical Shmup</title>
+  <meta name="description" content="Watch the same AI play a vertical shooter after 100, 500, 2000 and 5000 episodes of training.">
+  <meta name="theme-color" content="#2b2e38">
+  <link rel="icon" href="../assets/images/player/ship.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="wordmark"><img src="../assets/images/player/ship.png" alt="" width="33" height="25">Vertical Shmup</a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Watch the AI</a>
+      <a href="play.html">Play</a>
+    </nav>
+  </header>
+
+  <main class="watch">
+    <div class="intro">
+      <h1>Watch an AI learn to play</h1>
+      <p>One pilot, saved at four points in its training. All four play seed <b id="seed"></b>.</p>
+    </div>
+
+    <div class="controls">
+      <button id="btn-pause" class="btn primary">Pause</button>
+      <button id="btn-restart" class="btn">New game</button>
+      <div class="segmented" role="group" aria-label="Speed">
+        <button data-speed="1" aria-pressed="true">1&times;</button>
+        <button data-speed="2" aria-pressed="false">2&times;</button>
+        <button data-speed="4" aria-pressed="false">4&times;</button>
+      </div>
+    </div>
+
+    <div id="grid" class="agent-grid"></div>
+
+    <section class="board" id="board" aria-labelledby="board-title">
+      <h2 id="board-title">Choose an AI to watch</h2>
+    </section>
+    <p id="announce" class="sr-only" aria-live="polite"></p>
+  </main>
+
+  <footer class="credits">
+    Art &amp; sound: <a href="https://kenney.nl">Kenney</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)<br>
+    Font: <a href="https://github.com/googlefonts/nunito">Nunito</a> (<a href="https://scripts.sil.org/OFL">OFL 1.1</a>)<br>
+    Music: <a href="https://opengameart.org/content/space-boss-battle-theme">&ldquo;Orbital Colossus&rdquo;</a> by <a href="http://www.matthewpablo.com">Matthew Pablo</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>)
+  </footer>
+
+  <script src="js/rules.js"></script>
+  <script src="js/core.js"></script>
+  <script src="model/manifest.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>
